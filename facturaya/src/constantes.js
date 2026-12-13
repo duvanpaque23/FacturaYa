@@ -1,0 +1,58 @@
+'use strict';
+
+// Paso 1 - Reemplazar números mágicos por constantes con nombre.
+// Paso 3 - Reglas de negocio expresadas como tablas (datos) y no como cadenas de if.
+// Las tarifas de retención y ReteICA son ilustrativas (caso académico).
+
+const IVA_GENERAL = 0.19;
+const IVA_REDUCIDO = 0.05;
+
+const DESCUENTO_VOLUMEN_ALTO = 0.10;
+const DESCUENTO_VOLUMEN_MEDIO = 0.05;
+const DESCUENTO_VOLUMEN_BAJO = 0.02;
+const CANTIDAD_VOLUMEN_ALTO = 100;
+const CANTIDAD_VOLUMEN_MEDIO = 50;
+const CANTIDAD_VOLUMEN_BAJO = 10;
+const DESCUENTO_VIP = 0.03;
+
+const RETEFUENTE_BASE_MINIMA = 1000000;
+const RETEFUENTE_GRAN_CONTRIBUYENTE = 0.035;
+const RETEFUENTE_GENERAL = 0.025;
+
+const RETEICA_BOGOTA = 0.00966;
+const RETEICA_MEDELLIN = 0.007;
+const RETEICA_CALI = 0.0064;
+const RETEICA_OTRAS = 0.005;
+
+const RECARGO_TARJETA = 0.02;
+const LIMITE_EFECTIVO = 5000000;
+const PLAZO_CREDITO_DIAS = 30;
+const PLAZO_CREDITO_VIP_DIAS = 45;
+
+const LONGITUD_CONSECUTIVO = 6;
+const PREFIJO_FACTURA = 'FY-';
+
+// Escalas de descuento por volumen: de la mayor a la menor cantidad.
+const ESCALAS_DESCUENTO = [
+  { desde: CANTIDAD_VOLUMEN_ALTO, porcentaje: DESCUENTO_VOLUMEN_ALTO },
+  { desde: CANTIDAD_VOLUMEN_MEDIO, porcentaje: DESCUENTO_VOLUMEN_MEDIO },
+  { desde: CANTIDAD_VOLUMEN_BAJO, porcentaje: DESCUENTO_VOLUMEN_BAJO }
+];
+
+// Se usan Map (y no objetos literales) para que claves como "constructor" no coincidan por herencia.
+const TARIFAS_IVA = new Map([['G', IVA_GENERAL], ['R', IVA_REDUCIDO], ['E', 0], ['X', 0]]);
+const RETEICA_POR_CIUDAD = new Map([
+  ['BOGOTA', RETEICA_BOGOTA], ['MEDELLIN', RETEICA_MEDELLIN], ['CALI', RETEICA_CALI]
+]);
+
+module.exports = {
+  ESCALAS_DESCUENTO, TARIFAS_IVA, RETEICA_POR_CIUDAD,
+  IVA_GENERAL, IVA_REDUCIDO,
+  DESCUENTO_VOLUMEN_ALTO, DESCUENTO_VOLUMEN_MEDIO, DESCUENTO_VOLUMEN_BAJO,
+  CANTIDAD_VOLUMEN_ALTO, CANTIDAD_VOLUMEN_MEDIO, CANTIDAD_VOLUMEN_BAJO,
+  DESCUENTO_VIP,
+  RETEFUENTE_BASE_MINIMA, RETEFUENTE_GRAN_CONTRIBUYENTE, RETEFUENTE_GENERAL,
+  RETEICA_BOGOTA, RETEICA_MEDELLIN, RETEICA_CALI, RETEICA_OTRAS,
+  RECARGO_TARJETA, LIMITE_EFECTIVO, PLAZO_CREDITO_DIAS, PLAZO_CREDITO_VIP_DIAS,
+  LONGITUD_CONSECUTIVO, PREFIJO_FACTURA
+};

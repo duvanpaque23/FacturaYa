@@ -1,0 +1,16 @@
+{
+  "name": "facturaya-facturacion",
+  "version": "1.0.0",
+  "description": "Módulo de facturación de FacturaYa S.A.S. (caso académico)",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.js",
+    "lint": "eslint src",
+    "metricas": "node scripts/metricas.mjs src"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
+}
